@@ -1,0 +1,10 @@
+import os,unittest
+from bridge import BloodBridge
+class BridgeTests(unittest.TestCase):
+    def setUp(self): self.bridge=BloodBridge(os.environ.get("BLOOD_BRIDGE_LIB","./libblood_python.so"))
+    def test_parity(self):
+        for a,b in [(0,0),(15,-4),(2**31-1,2**31-1),(-2**31,-2**31)]:
+            self.assertEqual(self.bridge.add_i32(a,b),a+b)
+    def test_bounds(self):
+        for x in [True,2**31,-2**31-1,"1"]:
+            with self.assertRaises(ValueError): self.bridge.add_i32(x,1)

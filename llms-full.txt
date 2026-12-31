@@ -1,0 +1,21 @@
+# blood-python technical context
+
+Blood C ABI interoperability with Python ctypes
+
+Status: local candidate.
+Verification: blood build blood_python --emit cdylib --emit-header blood_python.h -o libblood_python.so && python3 -m unittest discover -v
+
+Scope: One scalar addition API; Linux reference, no zero-copy arrays or published wheels.
+
+namespace blood_python
+
+/// C ABI example with no pointer arguments or ownership transfers.
+@export("blood_add_i32")
+pub fn add_i32(a: i32, b: i32) -> i64 {
+    a.to_i64() + b.to_i64()
+}
+
+test "add widens before arithmetic" {
+    assert add_i32(2147483647, 1) == 2147483648
+    assert add_i32(-8, 3) == -5
+}

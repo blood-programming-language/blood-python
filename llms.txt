@@ -1,0 +1,12 @@
+# blood-python
+
+> Blood C ABI interoperability with Python ctypes. Independent community local candidate, not released.
+
+## Reference
+- [README](README.md)
+- [Implementation](lib.blood)
+- [Agent skill](skills/blood-python/SKILL.md)
+- [Security](SECURITY.md)
+
+## Scope
+One scalar addition API; Linux reference, no zero-copy arrays or published wheels.
