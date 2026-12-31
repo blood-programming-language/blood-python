@@ -1,0 +1,12 @@
+namespace blood_python
+
+/// C ABI example with no pointer arguments or ownership transfers.
+@export("blood_add_i32")
+pub fn add_i32(a: i32, b: i32) -> i64 {
+    a.to_i64() + b.to_i64()
+}
+
+test "add widens before arithmetic" {
+    assert add_i32(2147483647, 1) == 2147483648
+    assert add_i32(-8, 3) == -5
+}

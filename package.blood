@@ -1,0 +1,5 @@
+Package {
+    name: "blood_python"
+    version: "0.2.0"
+    ffi: Ffi { symbols: ["blood_add_i32"] }
+}
