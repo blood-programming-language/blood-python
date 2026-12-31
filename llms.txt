@@ -1,12 +1,13 @@
 # blood-python
 
-> Blood C ABI interoperability with Python ctypes. Independent community local candidate, not released.
+> Blood C ABI scalar examples and installable Python ctypes wrapper. Independent experimental community project.
 
 ## Reference
 - [README](README.md)
 - [Implementation](lib.blood)
+- [Manifest](package.blood)
 - [Agent skill](skills/blood-python/SKILL.md)
 - [Security](SECURITY.md)
 
 ## Scope
-One scalar addition API; Linux reference, no zero-copy arrays or published wheels.
+Linux reference: i32 addition with widened result, f64 addition and UTF-8 byte length. Wrapper wheel requires a separately compiled native library. No PyPI release or zero-copy claim.

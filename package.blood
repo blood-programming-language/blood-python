@@ -1,5 +1,6 @@
 Package {
     name: "blood_python"
-    version: "0.2.0"
-    ffi: Ffi { symbols: ["blood_add_i32"] }
+    version: "0.2.1"
+    ffi: Ffi { symbols: ["blood_add_i32", "blood_add_f64", "blood_utf8_byte_length"] }
+    toolchain: "0.0.28"
 }
