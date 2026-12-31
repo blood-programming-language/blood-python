@@ -10,3 +10,22 @@ test "add widens before arithmetic" {
     assert add_i32(2147483647, 1) == 2147483648
     assert add_i32(-8, 3) == -5
 }
+
+@export("blood_add_f64")
+pub fn add_f64(a: f64, b: f64) -> f64 {
+    a + b
+}
+
+/// Count supplied UTF-8 bytes. The Python wrapper performs encoding and owns the buffer.
+@export("blood_utf8_byte_length")
+pub fn utf8_byte_length(bytes: [u8]) -> u64 {
+    bytes.len()
+}
+
+test "floating point addition" {
+    assert add_f64(1.5, 2.25) == 3.75
+}
+test "byte buffer length" {
+    assert utf8_byte_length([1, 2, 3]) == 3
+    assert utf8_byte_length([]) == 0
+}
